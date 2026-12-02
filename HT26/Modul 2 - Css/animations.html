@@ -12,12 +12,12 @@
         .button {
             background: blue;
             color: white;
-            transition: background 0.3s, transform 0.3s;
+            transition: background 0.5s, transform 5s;
         }
 
         .button:hover {
             background: darkblue;
-            transform: scale(1.2);
+            transform: scale(5.2);
         }
 
         /* 2. @KEYFRAMES & ANIMATION*/
@@ -28,17 +28,23 @@
                 transform: translateY(0);
             }
 
+            25%{
+                transform: translateX(17px);
+                background-color: aqua;
+                border: 2px solid black;
+            }
+
             50% {
-                transform: translateY(-15px);
+                transform: translateY(-50px);
             }
         }
 
         .box {
+            animation: jump 50s infinite;
             width: 80px;
             height: 80px;
             background: green;
             margin-top: 30px;
-            animation: jump 1.5s infinite;
         }
 
         @keyframes reveal {
@@ -53,16 +59,21 @@
             }
         }
 
-        .rubrik1 {
-            animation: reveal 0.8s;
+        .rubrik {
+            animation: reveal 2.8s;
         }
 
 
         /* 3. PSEUDO-ELEMENT (::before & ::after) */
-        .rubrik::before {
+        h1::before {
             content: "★ ";
             color: orange;
+            font-size: 16px;
+            background-color: aqua;
+            animation: jump 2s infinite;
+
         }
+
 
         .lank {
             position: relative;
@@ -73,12 +84,12 @@
         .lank::after {
             content: "";
             position: absolute;
-            left: 0;
-            bottom: -2px;
-            width: 0%;
+            left: 10px;
+            bottom: -4px;
             height: 2px;
-            background: red;
-            transition: width 0.3s;
+            width: 10%;
+            background: rgb(0, 255, 145);
+            transition: width 10s;
         }
 
         .lank:hover::after {
@@ -93,7 +104,7 @@
 
     <div class="box"></div>
 
-    <h1 class="rubrik1">Rubrik 1</h1>
+    <h1>Detta är min h1</h1>
 
     <h2 class="rubrik">Rubrik med pseudo-element</h2>
 
